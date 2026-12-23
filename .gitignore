@@ -1,0 +1,19 @@
+# Inspiration and third-party media: not ours to publish
+/Gd-P6yIILpiin5EL.mp4
+/ElevenLabs_*
+/inspiration/
+
+.DS_Store
+__pycache__/
+.env*
+.vercel/
+node_modules/
+
+# First video draft, replaced by childsafe-demo-2.mp4
+/childsafe-demo.mp4
+/video/index.html
+/video/video.js
+
+# Source files the build does not use
+/base/*
+!/base/NunitoSans.ttf

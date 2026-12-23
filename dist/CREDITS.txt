@@ -1,0 +1,8 @@
+Childsafe is based on Nunito Sans.
+Copyright 2016 The Nunito Sans Project Authors (https://github.com/Fonthausen/NunitoSans)
+Licensed under the SIL Open Font License 1.1. See OFL.txt.
+Changes: added the hiding rules and bar shapes, kept only the weight axis, made Regular the default.
+
+The word list is based in part on LDNOOBW by Shutterstock and contributors, with changes.
+https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words
+Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
