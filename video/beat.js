@@ -1,6 +1,6 @@
 // Opening line, then four places where kids run into swearing, typed live in the real font.
 // Every frame is drawn by render(t). The music runs at 0.4s per beat; cuts and bars land on beats.
-const DURATION = 23.6;
+const DURATION = 24.4;
 const $ = (s, el = document) => el.querySelector(s);
 const clamp = x => Math.min(1, Math.max(0, x));
 const seg = (t, a, d) => clamp((t - a) / d);
@@ -44,13 +44,13 @@ const SCENES = [
 ];
 const END = 20.8;
 const HOOK = { text: "shit", keys: spread("shit", .4, .8), hit: .8 }, REST = { text: " in this font.", keys: spread(" in this font.", 1, 1.5) };
-const DARE = { text: "Go on, try it.", keys: spread("Go on, try it.", 21.3, 22) };
+const LINK = { text: "childsafe.harpaljadeja.com", keys: spread("childsafe.harpaljadeja.com", 21.2, 22.1) };
 
 const typing = a => a.keys.map((k, i) => [a.text[i] === " " ? "space" : "key", k]);
 const CUES = [
   ...typing(HOOK), ["bleep", HOOK.hit], ...typing(REST),
   ...SCENES.flatMap(s => [["cut", s.start], ...s.typed.flatMap(a => [...typing(a), ["bleep", a.hit], ["send", a.send]]), ...s.messages.filter(m => m[0]).map(m => ["pop", m[0]])]),
-  ["bleep", 5.2, 3], ["bleep", 19.6, 3], ["stop", 15.6], ["ding", MUSHROOM.reveal], ["cut", END], ...typing(DARE),
+  ["bleep", 5.2, 3], ["bleep", 19.6, 3], ["stop", 15.6], ["ding", MUSHROOM.reveal], ["cut", END], ...typing(LINK),
 ].sort((a, b) => a[1] - b[1]);
 
 for (const s of SCENES) {
@@ -97,12 +97,11 @@ const draw = {
     show($("#end .name"), 1, (1 - out(seg(t, END + .05, .5))) * 120);
     show($("#end .what"), seg(t, END + .15, .15), (1 - out(seg(t, END + .15, .45))) * 60);
     show($("#end .try"), seg(t, END + .2, .15), (1 - out(seg(t, END + .2, .45))) * 60);
-    show($("#end .url"), seg(t, END + .3, .15), (1 - out(seg(t, END + .3, .45))) * 60);
-    $("#end .try span").textContent = typedBy(DARE, t);
-    caret($("#end .caret"), t < 22.1 || t % .8 < .4);
+    $("#end .try span").textContent = typedBy(LINK, t);
+    caret($("#end .caret"), t < 22.2 || t % .8 < .4);
   },
 };
-$("#end .try b").textContent = DARE.text;
+$("#end .try b").textContent = LINK.text;
 const STARTS = [["hook", 0], ...SCENES.map(s => [s.id, s.start]), ["end", END]];
 function render(t) {
   const now = STARTS.filter(([, at]) => t + 1e-6 >= at).length - 1;
