@@ -97,6 +97,7 @@ const draw = {
     show($("#end .name"), 1, (1 - out(seg(t, END + .05, .5))) * 120);
     show($("#end .what"), seg(t, END + .15, .15), (1 - out(seg(t, END + .15, .45))) * 60);
     show($("#end .try"), seg(t, END + .2, .15), (1 - out(seg(t, END + .2, .45))) * 60);
+    show($("#end .url"), seg(t, END + .3, .15), (1 - out(seg(t, END + .3, .45))) * 60);
     $("#end .try span").textContent = typedBy(DARE, t);
     caret($("#end .caret"), t < 22.1 || t % .8 < .4);
   },

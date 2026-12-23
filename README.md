@@ -6,7 +6,7 @@
 
 The hiding happens inside the font. There is no app and no script. It covers disguised spellings like `sh!t`, `f u c k` and `shiiit`, and leaves real words like `shiitake`, `cockpit` and `Scunthorpe` alone.
 
-[Watch the video](childsafe-demo-2.mp4) · [Download the font](https://github.com/therealharpaljadeja/childsafe/raw/main/dist/Childsafe.ttf)
+**[Try it](https://childsafe.harpaljadeja.com)** · [Watch the video](childsafe-demo-2.mp4) · [Download the font](https://github.com/therealharpaljadeja/childsafe/raw/main/dist/Childsafe.ttf)
 
 ## Install
 
