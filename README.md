@@ -56,6 +56,6 @@ To see the demo page, open `index.html`.
 - Real words to leave alone: picked from [english-words](https://github.com/dwyl/english-words).
 - iPhone frame on the demo page: [Magic UI](https://magicui.design/docs/components/iphone), MIT.
 - Demo page fonts: Inter, Roboto and Source Serif, under the licences in [fonts/](fonts/).
-- Inspired by [Geist Mono Highlight](https://geist-mono-highlight.vercel.app/) and [Slop Sans](https://github.com/context-dot-dev/slopsans).
+- Inspired by [Geist Mono Highlight](https://geist-mono-highlight.vercel.app/).
 
 The code is under the [MIT License](LICENSE).
