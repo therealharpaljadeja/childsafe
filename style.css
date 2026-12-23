@@ -179,7 +179,7 @@ button { cursor: pointer; }
 .size { display: flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 600; color: #000; }
 .size input { flex: 1; min-width: 0; accent-color: var(--muted); }
 
-.links { display: flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 500; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; font-size: 14px; font-weight: 500; }
 .links a:not(.primary) { color: #005bab; }
 .extras video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #0075de; }
 .primary { color: #fff; background: var(--blue); border-radius: 8px; padding: 6px 15px; text-decoration: none; }
