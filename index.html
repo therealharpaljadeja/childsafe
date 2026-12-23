@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Childsafe: the font that hides curse words">
 <meta property="og:description" content="Kids can't read swear words in this font. Go on, try it.">
-<meta property="og:image" content="https://raw.githubusercontent.com/therealharpaljadeja/childsafe/main/docs/preview.png">
+<meta property="og:image" content="https://childsafe.harpaljadeja.com/docs/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kids can't read, then a white bar, then in this font.">
@@ -21,10 +21,21 @@
 </head>
 <body>
 <main class="tester" id="tester">
-  <section class="settings" aria-label="Settings">
+  <header class="intro">
     <p class="brand">Childsafe</p>
     <h1>The font that <span class="pill">hides</span> curse words</h1>
+  </header>
 
+  <section class="preview" aria-label="Preview">
+    <div class="panes">
+      <div class="pane childsafe"><label for="t1">Childsafe</label><textarea id="t1" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="scene"></div></div>
+      <div class="pane inter"><label for="t2">Inter</label><textarea id="t2" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="scene"></div></div>
+      <div class="pane roboto"><label for="t3">Roboto</label><textarea id="t3" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="scene"></div></div>
+      <div class="pane georgia"><label for="t4">Georgia</label><textarea id="t4" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="scene"></div></div>
+    </div>
+  </section>
+
+  <section class="settings" aria-label="Settings">
     <fieldset class="tabs">
       <legend>Try it in</legend>
         <label><input type="radio" name="scene" value="text" checked><span>Text box</span></label>
@@ -50,15 +61,6 @@
     <div role="group" aria-labelledby="samples-title">
       <h2 class="label" id="samples-title"></h2>
       <div class="samples"></div>
-    </div>
-  </section>
-
-  <section class="preview" aria-label="Preview">
-    <div class="panes">
-      <div class="pane childsafe"><label for="t1">Childsafe</label><textarea id="t1" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="scene"></div></div>
-      <div class="pane inter"><label for="t2">Inter</label><textarea id="t2" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="scene"></div></div>
-      <div class="pane roboto"><label for="t3">Roboto</label><textarea id="t3" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="scene"></div></div>
-      <div class="pane georgia"><label for="t4">Georgia</label><textarea id="t4" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="scene"></div></div>
     </div>
   </section>
 

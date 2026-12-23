@@ -252,12 +252,25 @@ panes.addEventListener("submit", e => {
   post(sceneName(), text);
   pane.querySelector(".composer input").focus({ preventScroll: true });
 });
+// On phones the settings sit below the preview, so bring it back into view when one changes it.
+const phone = matchMedia("(max-width: 860px)"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+function showPreview() {
+  const box = $(".preview");
+  if (phone.matches && box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
+}
+function showNewest() {
+  const list = [...panes.querySelectorAll(".messages")].find(l => l.offsetParent);
+  const item = SCENES[sceneName()].newestFirst ? list.firstElementChild : list.lastElementChild, r = item.getBoundingClientRect();
+  if (phone.matches && (r.top < 0 || r.bottom > innerHeight)) scrollBy({ top: r.top - innerHeight / 2, behavior: calm.matches ? "auto" : "smooth" });
+}
+tester.addEventListener("click", e => { if (e.target.closest(".samples button")) sceneName() === "text" ? showPreview() : showNewest(); });
 tester.addEventListener("change", e => {
   sync();
   if (e.target.name === "scene") { drawScene(); drawControls(); }
   if (e.target.name === "font") scrollMessages();
+  if (["scene", "font", "style"].includes(e.target.name)) showPreview();
 });
 $("#size").addEventListener("input", sync);
-if (matchMedia("(max-width: 860px)").matches) $("#size").value = 22;
+if (phone.matches) $("#size").value = 22;
 sync(); drawScene(); drawControls();
 setText(TEXT_SAMPLES[0][1]);
