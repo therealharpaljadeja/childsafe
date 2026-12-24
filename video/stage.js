@@ -9,7 +9,7 @@ const CUES = [
 for (const s of SCENES) {
   const sec = s.sec = document.createElement("section");
   sec.className = "sc type"; sec.id = s.id; sec.style.background = s.bg;
-  sec.innerHTML = `<span class="pilltag">${s.tag}</span><div class="demo"><span class="big"></span><i class="caret"></i></div>${s.html}<div class="sub"></div>`;
+  sec.innerHTML = `<span class="pilltag">${s.tag}</span><div class="demo"><span class="big"></span><i class="caret"></i></div>${s.html}`;
   if (s.font) sec.style.setProperty("--face", `"${s.font}"`);
   $("#end").before(sec);
   putInPhone($(".scene", sec), s.id);
@@ -31,9 +31,6 @@ function drawScene(s, t) {
   $(".big", big).textContent = typedBy(last, t);
   if (typeof STILL === "undefined") big.style.transform = `scale(${1 + bump(t, last.hit) * .03 + (last.reveal ? bump(t, last.reveal) * .04 : 0)})`;
   caret($(".caret", big), t < last.send);
-  const sub = $(".sub", sec); // what the line means, once it has been typed
-  sub.textContent = last.sub || "";
-  show(sub, seg(t, last.keys.at(-1) + .1, .15), (1 - out(seg(t, last.keys.at(-1) + .1, .4))) * 40);
   const f = $(".field", sec);
   f.classList.toggle("empty", !live);
   f.innerHTML = live ? live.replace(/ $/, "&nbsp;") + '<i class="caret" style="width:1.5px"></i>' : f.dataset.hint;

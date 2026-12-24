@@ -12,14 +12,14 @@ const INTRO = { id: "line", length: 2.8, cues: [["bleep", 0], ...typing(FRENCH)]
 } };
 
 // "salope" is a swear word, but "salopette" is a pair of dungarees, so the bar lifts again.
-const DUNGAREES = { text: "une salopette", sub: "(just dungarees)", hit: 16.8, reveal: 17.6, size: 150, send: 18.4,
+const DUNGAREES = { text: "une salopette", hit: 16.8, reveal: 17.6, size: 150, send: 18.4,
   keys: [15.6, 15.7, 15.8, 15.95, 16.1, 16.25, 16.4, 16.6, 16.8, 17, 17.6, 17.8, 18] };
 const SCENES = [
   { id: "es", start: 8.4, bg: "#f64932", tag: "Español", font: "Childsafe Spanish", html: chat("Familia", "Abuela, Mamá, Leo, Tú", "Mensaje", "Enviar"),
-    typed: [{ ...line("¿quién se comió mi puta pizza?", "puta", 8.8, 9.6, 10.1, 10.4), sub: "who ate my fucking pizza?" }], sent: t => bubble("", "", t, "20:14", true),
+    typed: [line("¿quién se comió mi puta pizza?", "puta", 8.8, 9.6, 10.1, 10.4)], sent: t => bubble("", "", t, "20:14", true),
     messages: [[0, bubble("Mamá", "#be185d", "ya estoy en casa", "20:12")], [0, bubble("Leo", "#0f766e", "yo no fui", "20:13")], [11.2, bubble("Abuela", "#6d28d9", "¡esa boca, coño!", "20:15")]] },
   { id: "fr", start: 12.4, bg: "#ffb110", tag: "Français", font: "Childsafe French", html: chat("Famille", "Maman, Papa, Léa, Toi", "Message", "Envoyer"),
-    typed: [{ ...line("merde, je suis en retard", "merd", 12.9, 13.2, 14.4, 14.8), sub: "shit, I\u2019m late" }, DUNGAREES], sent: t => bubble("", "", t, "18:47", true),
+    typed: [line("merde, je suis en retard", "merd", 12.9, 13.2, 14.4, 14.8), DUNGAREES], sent: t => bubble("", "", t, "18:47", true),
     messages: [[0, bubble("Papa", "#6d28d9", "on part dans dix minutes !", "18:41")], [0, bubble("Maman", "#0f766e", "prenez le pique-nique", "18:43")], [15.2, bubble("Maman", "#0f766e", "tu mets quoi ?", "18:47")], [19.2, bubble("Maman", "#0f766e", "putain, j\u2019adore", "18:48")]] },
 ];
 const END = 24.4;

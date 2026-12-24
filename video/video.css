@@ -26,7 +26,6 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; }
 /* The full line, unseen, sizes the box so it fits the text and stays still while typing. */
 #end .try b { font-weight: inherit; visibility: hidden; }
 #end .try div { position: absolute; left: 84px; top: 40px; }
-.type .sub { position: absolute; left: 132px; bottom: 96px; width: 1000px; font-family: Childsafe; font-size: 50px; font-weight: 600; letter-spacing: -.01em; }
 #words { background: #02093a; }
 #words .rows { position: absolute; left: 170px; top: 88px; display: grid; gap: 22px; }
 #words .row { display: grid; grid-template-columns: 560px 1fr; align-items: center; height: 163px; }
