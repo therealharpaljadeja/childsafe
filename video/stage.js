@@ -61,6 +61,7 @@ function render(t) {
   STARTS.forEach(([id], i) => {
     const on = i === now || (i === now - 1 && t - STARTS[now][1] < .45);
     $("#" + id).style.display = on ? "block" : "none";
+    $("#" + id).style.zIndex = i; // each scene slides over the one before it
     if (on) draw[id](i < now ? STARTS[now][1] - .001 : t);
   });
 }
