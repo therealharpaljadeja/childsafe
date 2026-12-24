@@ -29,7 +29,7 @@ function drawScene(s, t) {
   const last = s.typed.filter(a => t + 1e-6 >= a.keys[0]).pop() || s.typed[0], big = $(".demo", sec);
   big.style.fontSize = last.size + "px";
   $(".big", big).textContent = typedBy(last, t);
-  big.style.transform = `scale(${1 + bump(t, last.hit) * .03 + (last.reveal ? bump(t, last.reveal) * .04 : 0)})`;
+  if (typeof STILL === "undefined") big.style.transform = `scale(${1 + bump(t, last.hit) * .03 + (last.reveal ? bump(t, last.reveal) * .04 : 0)})`;
   caret($(".caret", big), t < last.send);
   const sub = $(".sub", sec); // what the line means, once it has been typed
   sub.textContent = last.sub || "";

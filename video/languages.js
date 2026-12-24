@@ -1,14 +1,14 @@
-// The languages video: a dare, typing that jumps between languages, two family chats, then
+// The languages video: an opening line, typing that jumps between languages, two family chats, then
 // the same word in all five.
 // The music runs at 0.4s per beat; cuts and bars land on beats.
-const DURATION = 30.4;
-// The dare. It is complete on the very first frame, because that is what people see in a feed.
-// The 20: one here, ten in the opening, two in each family chat and five in the finale.
-// All other times in this file count from the end of the dare.
-const INTRO = { id: "dare", length: 2.4, cues: [["bleep", .4]], draw(t) {
-  $("#dare .demo").style.transform = `scale(${1 + .03 * t / 2.4})`;
-  $("#dare .bar").style.transform = `scale(${1 + bump(t, .4, .3) * .06})`;
-  caret($("#dare .caret"), t % .8 < .4);
+const DURATION = 30.8;
+const STILL = true; // no pulse when a word is covered
+// The opening line. Its first sentence is complete on the very first frame, because that is what
+// people see in a feed. All other times in this file count from the end of it.
+const FRENCH = { text: "Not even in French.", keys: spread("Not even in French.", .8, 1.7) };
+const INTRO = { id: "line", length: 2.8, cues: [["bleep", 0], ...typing(FRENCH)], draw(t) {
+  $("#line .more").textContent = typedBy(FRENCH, t);
+  caret($("#line .caret"), t < 1.8 || t % .8 < .4);
 } };
 
 // "salope" is a swear word, but "salopette" is a pair of dungarees, so the bar lifts again.
@@ -55,7 +55,6 @@ const opening = { start: 0, draw(t) {
   const s = SWITCHES.findLast(x => t + 1e-6 >= x.from), big = $("#opening .demo");
   $("#opening").style.background = s.color;
   big.style.fontFamily = `"${s.font}"`;
-  big.style.transform = `scale(${1 + bump(t, s.hit) * .03})`;
   $(".big", big).textContent = typedBy(s, t);
   document.querySelectorAll("#opening .names b").forEach((b, i) => b.classList.toggle("on", i === s.i));
 } };
@@ -67,7 +66,6 @@ const MORE_SECTIONS = { opening, words: { start: 20.4, draw(t) {
     const w = WORDS[i], word = row.lastChild;
     show(row.firstChild, seg(t, w.hit - .4, .1), (1 - out(seg(t, w.hit - .4, .35))) * 50);
     word.textContent = typedBy(w, t);
-    word.style.transform = `scale(${1 + bump(t, w.hit) * .05})`;
   });
 } } };
 const MORE_CUES = [...OPENING_CUES, ["band", 1.2], ["bleep", 11.2, 3], ["bleep", 19.2, 3], ["stop", 15.2], ["ding", DUNGAREES.reveal], ["cut", 20.4], ["resume", 20.4],
