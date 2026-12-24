@@ -21,6 +21,11 @@ W, LO, HI, R = 560, 40, 560, 130  # bar cell width, bottom, top, corner radius
 LEET = {"a": "@4", "e": "3", "i": "1!|", "l": "1|", "o": "0", "s": "$\u00a7"}
 # Only for words of 4+ letters, so "A55" and "c*m" stay visible.
 LONG_LEET = {"a": "*", "b": "8", "e": "*", "g": "69", "i": "*", "o": "*", "s": "5", "t": "7+", "u": "*vV"}
+# Vowels blanked out with a symbol, in words of 4+ letters: f#ck, sh%t.
+for _c in "aeiou":
+    LONG_LEET[_c] += "#%&^"
+# The same with punctuation, f-ck and sh.t, only where the result is never a file name or an address.
+CENSORED = {w: "-_.@'\u2019" for w in ("fuck", "fucker", "fucking", "shit", "bitch", "cunt")}
 # Letters from other alphabets that look Latin, plus Latin ones Unicode does not decompose.
 LOOKALIKE = dict(zip("авеікмнорстухѕјøđıłАВЕІКМНОРСТУХЅЈØĐŁ", "abeikmhopctyxsjodilabeikmhopctyxsjodl"))
 SEPS = ".-_*,/~\u00b7\u2022"
@@ -170,7 +175,8 @@ def build(code):
         return "[" + " ".join(sorted({cmap[ord(x)] for x in chars if ord(x) in cmap})) + "]"
 
     def options(w):
-        return [forms(c) + list(LEET.get(c, "")) + (list(LONG_LEET.get(c, "")) if len(w) > 3 else []) for c in w]
+        return [forms(c) + list(LEET.get(c, "")) + (list(LONG_LEET.get(c, "")) if len(w) > 3 else [])
+                + (list(CENSORED.get(w, "")) if c in "aeiou" else []) for c in w]
 
     def follow(stem, marked):
         """Rules that keep an ambiguous stem visible while it can still become a real word."""
@@ -312,7 +318,7 @@ def build(code):
     def block(name, body):
         return [f"lookup {name} useExtension {{", *body, f"}} {name};"]
 
-    src = [c for cs in [*alike.values(), *accented.values()] for c in cs] + list("0123456789@$!|+<\\\u00a7" + SEPS + SPACES)
+    src = [c for cs in [*alike.values(), *accented.values()] for c in cs] + list("0123456789@$!|+<\\\u00a7#%&^'\u2019" + SEPS + SPACES)
     fea = ["languagesystem DFLT dflt; languagesystem latn dflt; languagesystem cyrl dflt;",
            f"@L = [{' '.join(letters)}];", f"@SRC = {cls(src)};", "@W = [@L @SRC];",
            f"@SEP = {cls(SEPS + DASHES)};", f"@SPACE = {cls(SPACES)};", f"@SKIP = [{' '.join(skip.values())}];",

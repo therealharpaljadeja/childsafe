@@ -48,7 +48,7 @@ To make words vanish instead of showing a bar, add `font-feature-settings: "ss01
 ## What it can't do
 
 - It hides words on screen only. The text underneath is unchanged, so copying it or using a screen reader still reveals the word.
-- The English font covers a list of about 400 words, and the others about 90 to 160 each. Cruel messages without a swear word stay readable, and new spellings will get past it. [Tell me what you find](https://github.com/therealharpaljadeja/childsafe/issues).
+- The English font covers a list of about 750 words, and the others about 90 to 160 each. Cruel messages without a swear word stay readable, and new spellings will get past it. [Tell me what you find](https://github.com/therealharpaljadeja/childsafe/issues).
 - It hides some real words that contain a listed word, such as "booby", and some that are spelled the same, such as the garden tool "hoe" and the Māori word "nga" written without its macron ("ngā" stays visible).
 - It can't match a word that the app draws in separate pieces: part of it bold, or a listed phrase like "kill yourself" wrapped over two lines. An app that splits text at the cursor or a selection would also reveal the word. Tests in Chrome found no such case.
 - Styled letters like `𝐭𝐡𝐢𝐬` (U+1D400–U+1D7FF) are covered, but they show as plain letters. Other look-alikes, such as full-width `ｆ`, are not covered.

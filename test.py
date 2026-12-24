@@ -58,6 +58,17 @@ SAFE += ["Hello", "HELLO", "hello there", "hell0", "hellos", "hel lo", "hel", "t
          "vitamin c, rap", "p or n", "it's h it", "as, soon - as", "x, y, z", "a, b, c", "f, a, g", "so... it is - as we said ~ fine", "sh, it's late", "80085", "8 0 0 8", "Cynthia"]
 CASES.update({s: s for s in SAFE})
 CASES.update({f"{s} it": f"{s} it" for s in SAFE if s.isalpha()})  # what follows must not matter
+# Misspellings and censored spellings common on forums, and the real words and names closest to them.
+MISSPELLED = """qsshole bjtch fucc fuccboi fuckboi phuq fkn fking fked fxck fuvk clusterfuk mfer muthafuka batshit
+    chickenshit dogshit gobshite bullsht dipsht shiet sharted ahole ashole jackazz dumbazz biotch beyotch beeyotch btch bicth
+    kunt qunt thundercunt dikhead choad pussi pxssy nigguh niqqa nibba rtard retarted libtard fucktard faggy feggit fgt thot
+    seggs smexy noods masterbate orgasim pedo dbag bollox cuck f#ck f%ck f&ck f^ck sh#t sh%t d#ck p%ssy f-ck f_ck f.ck f@ck
+    f'ck f\u2019ck f-cking sh-t sh.t sh't b-tch b@tch c-nt c@nt""".split() + ["kill ur self", "neck yourself", "jerk off", "blow job"]
+CASES.update({s: "#" * len(s) for s in MISSPELLED})
+KEPT = """niggardly Gilford Gilfoyle Bastida Faget Nigg Wigger raped muzzier Peniza betcha Betchworth Shiatsu Shizuka Fawkes Fuchs
+    Japan Japanese Thoth cuckoo tardy tardis fapiao regarded nigella nigh Nigeria pedometer pedology pedal
+    Krapp Sheetz chitchat R&D AT&T S&P Q&A C# #hello t.ts sh.exe 100% a^b""".split()
+CASES.update({s: s for s in KEPT + ["jerk offer", "https://x.com/a%20b?c=d&e=f#top", "we'll", "that'll do", "rock 'n' roll"]})
 # CoreText splits text where the alphabet changes, so mixed-alphabet spellings only work in HarfBuzz.
 OT_ONLY = {"\u0455hit": "####", "fu\u0441k": "####"}
 available = subprocess.run(["hb-shape", "--list-shapers"], capture_output=True, text=True).stdout.split()
