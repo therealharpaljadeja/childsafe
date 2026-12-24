@@ -81,11 +81,12 @@ for i, (kind, t, *note) in enumerate(cues):
     elif kind == "ding":
         for m, d in ((83, 0), (86, .07), (91, .14)): put(fx, mallet(m, 1.2), t + d, .15, (d - .07) * 4); put(wet, mallet(m, 1.2), t + d, .16)
     elif kind == "riser": x = swish(.75, 250, 6000, True); put(fx, x, t - .75, .55); put(wet, x, t - .75, .2)
+    elif kind == "flip": put(fx, swish(.16, 4000, 900, False), t - .02, .16, rng.choice([-.4, .4]))
     elif kind == "cut":
         x = swish(.42, 5000, 500, False); put(fx, x, t - .03, .3, -.4); put(fx, x[::-1] * .4, t - .3, .3, .4); put(fx, thud(), t, .55)
 
 # ---- music: G  D  Em  C, one chord every four beats
-START, LAST = when("cut")[0], when("cut")[-1]
+START, LAST = (when("band") or when("cut"))[0], when("cut")[-1]
 CH = [(43, (59, 62, 67, 69)), (38, (57, 62, 66, 69)), (40, (59, 62, 64, 67)), (36, (59, 60, 64, 67))]
 keys, low, drums = bus(), bus(), bus()
 def epiano(m, d, vel):
@@ -110,8 +111,11 @@ put(keys, pad((55, 59, 62), START), 0, .035)
 kicks, b = [], 0
 STOP = (when("stop") or [LAST])[0]  # the band drops out here
 for t in when("quiet"): put(keys, pad((52, 55, 59, 64), LAST - t + .3), t, .035)
-while START + b * BEAT < STOP - 1e-6:
-    t = START + b * BEAT; root, notes = CH[(b // 4) % 4]; step = b % 4
+BACK = (when("resume") or [LAST])[0]  # and comes back here
+while START + b * BEAT < LAST - 1e-6:
+    t = START + b * BEAT
+    if STOP - 1e-6 <= t < BACK - 1e-6: b += 1; continue
+    root, notes = CH[(b // 4) % 4]; step = b % 4
     if step == 0:
         for v, sgn in ((notes[:2], -.6), (notes[2:], .6)): put(keys, pad(v, BEAT * 4 + .4), t, .024, sgn)
     if t < LAST - BEAT:

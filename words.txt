@@ -2,8 +2,10 @@
 #   word     hides the word at the start of any word, whatever follows it
 #   word~    same, but stays visible if it could become a real word (see real-words.txt)
 #   *word*   hides it anywhere, even in the middle of other words
-#   +        in front of any of these: also stretched and split (shiiit, s.h.i.t, s h i t)
-# All entries also match spellings like sh!t and $hit.
+#   word=    hides only the exact word, so hoe= leaves "hoedown" alone
+#   +        in front of any of these: also stretched and split (shiiit, s.h.i.t, s h i t),
+#            with a vowel swapped (shjt, dqmn), a letter added (bjitch) or a symbol (f<ck)
+# An entry can be a phrase with single spaces. All entries also match spellings like sh!t and $hit.
 # Part of this list comes from LDNOOBW (CC BY 4.0, Shutterstock and contributors):
 # https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words
 
@@ -150,6 +152,7 @@ dykes
 ejaculation
 erotic
 erotism
+fack~
 *faggots*
 fags
 fck
@@ -164,6 +167,7 @@ fcuk
 fingering
 *fisting*
 *footjob*
+fqg
 *frotting*
 *fucked*
 *fuckers*
@@ -172,6 +176,7 @@ fingering
 *fucks*
 *fucktards*
 *fudgepacker*
+*fugk*
 fuk
 fukc
 *fuking*
@@ -179,8 +184,10 @@ fuks
 fuq
 *futanari*
 fuxk
+*fuyck*
 *gangbang*
 *genitals*
+gnigger
 *goatcx*
 *goatse*
 *goddammit*
@@ -195,6 +202,8 @@ guro
 *handjob*
 hell~
 *hentai*
+hoe=
+hoes=
 *homoerotic*
 *honkey*
 hooker
@@ -205,6 +214,7 @@ incest
 intercourse
 *jackass*
 *jackasses*
+*jackqss*
 *jailbait*
 *jerkoff*
 *jigaboo*
@@ -213,11 +223,14 @@ intercourse
 jizz
 *juggs*
 *kikes*
+kill urself
+kill yourself
 *kinbaku*
 *kinkster*
 kinky
 *knobbing*
 kys
+lick my balls
 *livesex*
 *lmfao*
 *lolita*
@@ -239,6 +252,8 @@ mofo
 *nawashi*
 negro~
 *neonazi*
+nga=
+ngas=
 *niggas*
 niggers
 *nimphomania*
@@ -327,6 +342,7 @@ shitting
 sht~
 *skank*
 *skanks*
+skunt
 *slanteye*
 *sluts*
 *slutty*
@@ -340,6 +356,7 @@ spic~
 stfu
 *strapon*
 *strappado*
+suck my balls
 *swastika*
 *threesome*
 *thumbzilla*

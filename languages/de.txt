@@ -1,0 +1,82 @@
+# German words to hide. Same format as words.txt, plus:
+#   +word=    hides only the exact word, and also its stretched, split and disguised spellings
+#   -word     a real word or phrase to leave alone: what a "word~" entry may turn into, or
+#             what may follow an entry (-cul-de-sac)
+# ä, ö, ü and ß are their own letters, so möse leaves Mose alone.
+# Left out because they are everyday words too: schwul, behindert, blasen, vögeln (also "birds"), Schwanz, poppen, dick.
+
++arsch
++*arschloch*
++*arschloech*
++*arschlöch*
++bastard=
++bastarde=
++bastarden=
++bastards=
++*beschissen*
++bumsen=
++drecksack
++drecksau
++dreckskerl
++*fick*
++flittchen
++fotze=
++fotzen
++gevoegelt
++gevögelt
++gewichst
++*hackfresse*
+halt die fresse
++hure=
++huren=
++*hurensohn*
++*hurensöhn*
++huso=
++husos=
++kack
++kampflesbe
++kanake
+masturb
++*missgeburt*
++miststueck
++miststück
++*mißgeburt*
++muschi=
++muschis=
++möse=
++mösen=
++neger=
++negern=
++nutte=
++nutten=
+onanier
+orgasm
+orgie=
+orgien=
+penis=
++pimmel
++piss~
+porno
+prostituiert
++*scheiss*
++*scheiß*
++schlampe=
++schlampen=
++*schwanzlutscher*
++*schwuchtel*
++spast=
++spasten=
++spasti=
++spastis=
+sperma=
++titten
+vagina=
++verarsch
++verdammt
++verpiss
++*verschissen*
++wichs
++wixer
++wixx
+-pissarro
+-pissoir
