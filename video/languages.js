@@ -5,7 +5,7 @@ const DURATION = 30.8;
 const STILL = true; // no pulse when a word is covered
 // The opening line. Its first sentence is complete on the very first frame, because that is what
 // people see in a feed. All other times in this file count from the end of it.
-const FRENCH = { text: "Not even in French.", keys: spread("Not even in French.", .8, 1.7) };
+const FRENCH = { text: "Même pas en français.", keys: spread("Même pas en français.", .8, 1.7) }; // "not even in French"
 const INTRO = { id: "line", length: 2.8, cues: [["bleep", 0], ...typing(FRENCH)], draw(t) {
   $("#line .more").textContent = typedBy(FRENCH, t);
   caret($("#line .caret"), t < 1.8 || t % .8 < .4);
