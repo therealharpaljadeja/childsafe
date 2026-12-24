@@ -1,0 +1,132 @@
+# French words to hide. Same format as words.txt, plus:
+#   +word=    hides only the exact word, and also its stretched, split and disguised spellings
+#   -word     a real word or phrase to leave alone: what a "word~" entry may turn into, or
+#             what may follow an entry (-cul-de-sac)
+# A plain letter also covers its accents (encule hides enculé). Left out because they are everyday
+# words too: baiser (a kiss), chatte (a cat), pédale, gueule, bander, tapette, negro (place names).
+
++baise=
++baisee=
++baisees=
++baises=
++baiseur
++baisez=
++bamboula
++batard
++bite=
++bites=
++bordel=
++bougnoul
++branle=
++branlee
++branler
++branles=
++branlett
++branleu
++chiant~
++chiass
++chie=
++chiee
++chier=
++chies=
++chieu
++chinetoque
+chiott
++chiotte
+clitoris
++con=
++connard
++connass
++conne=
++conneri
++connes=
++cons=
+couill
++couille
++cul=
++culs=
++deconne=
++deconner=
++deconnes=
++deconnez=
++demerd
+ejacul
+emmerd
++emmerde
+encul
++encule
+enfoir
++enfoire
+fdp=
++fiotte
++foufoune
++foutre=
++garce=
++garces=
++gouine
++grognass
+masturb
+merd
++merde
++negre=
++negres=
++nichon
+niqu
++nique
+ntm=
+orgasm
+orgie=
+orgies=
++partouz
++pede=
++pedes=
+pedophil
+penis=
++petasse
+porno
++pouffiass
++poufiass
+prostitu
++putain
++pute=
++putes=
++salaud
++salop=
++salopard
++salope=
++saloperi
++salopes=
+sodomi
+sperme=
++suceu
+ta gueule
++tafiole
++tarlouz
++teub=
++teubs=
++trouduc
++turlute
+vagin
++youpin
++zob=
++zobs=
+-branle-bas
+-chianti
+-comic con
+-comic-con
+-con brio
+-con carne
+-con fuoco
+-con moto
+-cul de poule
+-cul de sac
+-cul-de-
+-culs de poule
+-culs-de-
+-joy-con
+-pique niqu
+-pique-niqu
+-piques-niqu
+-pique-nique
+-pique nique
+-piques-niques

@@ -59,6 +59,14 @@ const SCENES = {
     posts: [["Plain swear", "this is crap"], ["Disguised", "a$$hole track"], ["Lookalike", "I assume you saw it"], ["No-curse insult", "you drive like a toddler"]],
   },
 };
+Object.assign(LANGUAGES.en, { samples: TEXT_SAMPLES });
+const lang = () => $("[name=lang]:checked").value;
+/** The messages and example posts of a mock-up, in the chosen language. */
+function sceneIn(name) {
+  const scene = SCENES[name], { scenes, posts } = LANGUAGES[lang()];
+  if (!scene || !scenes) return scene;
+  return { ...scene, messages: scene.messages.map((m, i) => [...m.slice(0, 3), scenes[name][i]]), posts: POST_LABELS.map((l, i) => [l, posts[name][i]]) };
+}
 const posted = Object.fromEntries(Object.keys(SCENES).map(k => [k, []]));
 const liked = new Set();
 
@@ -168,7 +176,7 @@ const BUILD = {
 };
 
 function drawScene() {
-  const name = sceneName(), scene = SCENES[name];
+  const name = sceneName(), scene = sceneIn(name);
   for (const pane of panes.children) {
     const box = pane.querySelector(".scene"), top = box.scrollTop;
     const same = box.classList.contains(name);
@@ -188,8 +196,8 @@ function scrollMessages() {
 }
 
 function drawControls() {
-  const name = sceneName(), scene = SCENES[name];
-  const items = scene ? [...scene.posts, ["Reset", null]] : TEXT_SAMPLES;
+  const name = sceneName(), scene = sceneIn(name);
+  const items = scene ? [...scene.posts, ["Reset", null]] : lang() === "en" ? TEXT_SAMPLES : [...LANGUAGES[lang()].samples, ["Clear", ""]];
   $(".samples").replaceChildren(...items.map(([label, text]) => {
     const b = el("button", "", label);
     b.type = "button";
@@ -220,6 +228,10 @@ function reset(name) { posted[name] = []; drawScene(); }
 
 function sync() {
   tester.dataset.scene = sceneName();
+  tester.dataset.lang = lang();
+  panes.lang = lang();
+  const file = "dist/" + LANGUAGES[lang()].font.replace(" ", "");
+  $("#ttf").href = file + ".ttf"; $("#woff2").href = file + ".woff2";
   tester.dataset.font = $("[name=font]:checked").value;
   tester.dataset.style = $("[name=style]:checked").value;
   $("#style").disabled = !["childsafe", "all"].includes(tester.dataset.font); // other fonts hide nothing
@@ -255,18 +267,23 @@ panes.addEventListener("submit", e => {
 // If the font is blocked or never arrives, the browser quietly shows a normal font and nothing is
 // hidden. So check that Childsafe really hides a word: in vanish mode a swear word has no width.
 async function checkFont() {
-  try { await document.fonts.load("28px Childsafe", "shit"); } catch {} // the width below decides
-  const probe = el("span", "", "shit");
+  const { font, probe: word } = LANGUAGES[lang()];
+  if (tester.dataset.checked !== font) delete tester.dataset.works; // keep text blank while a font loads
+  try { await document.fonts.load(`28px "${font}"`, word); } catch {} // the width below decides
+  if (font !== LANGUAGES[lang()].font) return; // switched again in the meantime
+  tester.dataset.checked = font;
+  const probe = el("span", "", word);
   probe.setAttribute("aria-hidden", "true");
-  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:28px Childsafe,sans-serif;font-feature-settings:"ss01"';
+  probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap";
+  probe.style.font = `28px "${font}", sans-serif`;
+  probe.style.fontFeatureSettings = '"ss01"'; // the line above resets it
   document.body.append(probe);
   const works = probe.getBoundingClientRect().width < 1;
   probe.remove();
   tester.dataset.works = works ? "yes" : "no";
-  $(".notice").textContent = works ? "" : "The Childsafe font didn't load, so the text is kept blank instead of showing uncensored. Check your connection, turn off any data saver or font blocker, then reload.";
+  $(".notice").textContent = works ? "" : "The font didn't load, so the text is kept blank instead of showing uncensored. Check your connection, turn off any data saver or font blocker, then reload.";
 }
 document.fonts.addEventListener("loadingdone", checkFont);
-checkFont();
 
 // On phones the settings sit below the preview, so bring it back into view when one changes it.
 const phone = matchMedia("(max-width: 860px)"), calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -282,11 +299,20 @@ function showNewest() {
 tester.addEventListener("click", e => { if (e.target.closest(".samples button")) sceneName() === "text" ? showPreview() : showNewest(); });
 tester.addEventListener("change", e => {
   sync();
+  if (e.target.name === "lang") {
+    for (const name in posted) posted[name] = [];
+    setText(LANGUAGES[lang()].samples[0][1]);
+    drawScene(); drawControls(); checkFont();
+    history.replaceState(null, "", lang() === "en" ? location.pathname : `?lang=${lang()}`);
+  }
   if (e.target.name === "scene") { drawScene(); drawControls(); }
   if (e.target.name === "font") scrollMessages();
-  if (["scene", "font", "style"].includes(e.target.name)) showPreview();
+  if (["lang", "scene", "font", "style"].includes(e.target.name)) showPreview();
 });
 $("#size").addEventListener("input", sync);
 if (phone.matches) $("#size").value = 22;
+const asked = new URLSearchParams(location.search).get("lang"); // a link such as ?lang=es
+if (Object.hasOwn(LANGUAGES, asked)) $(`[name=lang][value=${asked}]`).checked = true;
 sync(); drawScene(); drawControls();
-setText(TEXT_SAMPLES[0][1]);
+setText(LANGUAGES[lang()].samples[0][1]);
+checkFont();

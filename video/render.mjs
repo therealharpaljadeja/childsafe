@@ -5,7 +5,7 @@ import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync, mkdirSync
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-const FPS = 60, WORKERS = 4;
+const FPS = 60, WORKERS = 6;
 const here = dirname(fileURLToPath(import.meta.url)), [, , , dir, times] = process.argv;
 const chrome = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -25,7 +25,9 @@ async function worker(n, count) {
     const send = (method, params = {}) => new Promise((res, rej) => { wait.set(++id, m => m.error ? rej(new Error(m.error.message)) : res(m.result)); ws.send(JSON.stringify({ id, method, params })); });
     const js = async expression => { const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description); return r.result.value; };
     await send("Emulation.setDeviceMetricsOverride", { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
-    await send("Page.navigate", { url: pathToFileURL(join(here, process.env.PAGE || "beat.html")).href }); await sleep(700); await js("ready.then(() => 1)");
+    await send("Page.navigate", { url: pathToFileURL(join(here, process.env.PAGE || "beat.html")).href }); 
+    for (let i = 0; i < 200 && !(await js("typeof ready !== 'undefined'")); i++) await sleep(50);
+    await js("ready.then(() => 1)");
     if (n === 0) writeFileSync(join(dir, "cues.json"), JSON.stringify({ duration: await js("DURATION"), cues: await js("CUES") }));
     const total = Math.round(await js("DURATION") * FPS);
     const list = times ? times.split(",").map(Number) : Array.from({ length: total }, (_, i) => i / FPS);

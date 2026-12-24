@@ -128,6 +128,36 @@ try {
     report(await load() === "no" && await same() && await js(`document.querySelector(".notice").offsetHeight > 0`), "font blocked: text kept blank, notice shown");
     if (process.argv[2]) writeFileSync(process.argv[2].replace(/(\.png)?$/, "-blocked.png"), Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64"));
   }
+  // Each language in the page: type a swear word, then check the switch loads its font, hides the word
+  // and changes the download link. Typed and pasted text must look the same.
+  const inLanguage = { es: ["qué mierda", "qué cabrón", "año coño"], pt: ["que merda", "que porra", "coco cocô"], fr: ["la merde", "la salop", "salopette"], de: ["Scheiße ok", "Arschloch", "nutzte fick"] };
+  const code = Object.keys(inLanguage)[part];
+  if (code && process.env.MODE !== "vanish") {
+    await send("Emulation.clearDeviceMetricsOverride");
+    if (part === 1) { await send("Network.setBlockedURLs", { urls: [] }); await send("Page.navigate", { url: pathToFileURL(join(root, "index.html")).href }); await sleep(1000); }
+    await js(`document.querySelector("[name=lang][value=${code}]").click()`);
+    for (let i = 0; i < 100 && (await js(`tester.dataset.works`)) !== "yes"; i++) await sleep(50);
+    report(await js(`tester.dataset.works === "yes" && tester.dataset.lang === "${code}" && location.search === "?lang=${code}" && document.querySelector("#ttf").href.endsWith(LANGUAGES.${code}.font.replace(" ", "") + ".ttf")`), `${code}: switch, font and links`);
+    for (const text of inLanguage[code]) {
+      await fresh("");
+      for (const c of text) await key(c);
+      const typed = await shot();
+      await fresh(text);
+      report(!(await differs(typed, await shot())), `${code}: typing ${JSON.stringify(text)}`);
+    }
+    // In vanish mode a hidden word has no width, so every example can be measured.
+    const bad = await js(`(async () => {
+      const { font, probe } = LANGUAGES.${code}, c = document.createElement("span");
+      c.style.cssText = \`position:absolute;white-space:pre;font:28px "\${font}";font-feature-settings:"ss01"\`; document.body.append(c);
+      const w = t => { c.textContent = t; return c.getBoundingClientRect().width; }; await document.fonts.ready;
+      const out = w(probe) ? [probe] : []; c.remove(); return out; })()`);
+    report(bad.length === 0, `${code}: the font hides its test word`);
+    if (process.argv[2]) for (const scene of ["text", "chat"]) {
+      await js(`document.querySelector("[name=scene][value=${scene}]").click(); scrollTo(0, 0)`); await sleep(200);
+      if (scene === "text") await fresh(await js(`LANGUAGES.${code}.samples.map(s => s[1]).join("\\n")`));
+      writeFileSync(process.argv[2].replace(/(\.png)?$/, `-${code}-${scene}.png`), Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64"));
+    }
+  }
   ws.close();
 } finally {
   const gone = new Promise(r => proc.once("exit", r)); proc.kill(); await gone;

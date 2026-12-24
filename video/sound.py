@@ -110,8 +110,11 @@ put(keys, pad((55, 59, 62), START), 0, .035)
 kicks, b = [], 0
 STOP = (when("stop") or [LAST])[0]  # the band drops out here
 for t in when("quiet"): put(keys, pad((52, 55, 59, 64), LAST - t + .3), t, .035)
-while START + b * BEAT < STOP - 1e-6:
-    t = START + b * BEAT; root, notes = CH[(b // 4) % 4]; step = b % 4
+BACK = (when("resume") or [LAST])[0]  # and comes back here
+while START + b * BEAT < LAST - 1e-6:
+    t = START + b * BEAT
+    if STOP - 1e-6 <= t < BACK - 1e-6: b += 1; continue
+    root, notes = CH[(b // 4) % 4]; step = b % 4
     if step == 0:
         for v, sgn in ((notes[:2], -.6), (notes[2:], .6)): put(keys, pad(v, BEAT * 4 + .4), t, .024, sgn)
     if t < LAST - BEAT:

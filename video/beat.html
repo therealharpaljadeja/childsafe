@@ -3,38 +3,12 @@
 <meta charset="utf-8">
 <title>Childsafe video: examples</title>
 <link rel="stylesheet" href="../style.css">
-<style>
-html, body { width: 1920px; height: 1080px; overflow: hidden; }
-.sc { position: absolute; inset: 0; overflow: hidden; display: none; background: #0075de; color: #fff; font-family: Childsafe; }
-.demo { font-family: Childsafe; font-weight: 700; letter-spacing: -.02em; line-height: 1.16; white-space: pre-wrap; }
-.caret { display: inline-block; width: .055em; height: .92em; margin-left: .05em; background: currentColor; vertical-align: -.12em; }
-.type .iphone { display: block; position: absolute; left: 1180px; bottom: 44px; width: 650px; margin: 0; --face: Childsafe; }
-.type { color: #fff; }
-.type .iphone { color: #000; }
-.type .pilltag { position: absolute; left: 130px; top: 170px; background: #fff; color: #000; border-radius: 9999px; padding: 14px 36px; font-size: 46px; font-weight: 700; }
-#video .iphone { bottom: auto; top: 44px; }
-.type .demo { position: absolute; left: 126px; top: 320px; width: 1030px; font-size: 128px; transform-origin: 0 30%; }
-.type .field { flex: 1; min-width: 0; font-size: 16px; line-height: 1.4; padding: 9px 0; min-height: 40px; }
-.type .field.empty { color: #757575; }
-.type .chat .field { background: #fff; border-radius: 20px; padding: 9px 16px; }
-.type .video .field { border-bottom: 1px solid #717171; }
-.type .game .field.empty { color: #a3a8b0; }
-.type .send { border-radius: 9999px; padding: 8px 16px; font-size: 14px; font-weight: 700; color: #fff; background: #0a6fc2; font-family: "Inter Web"; }
-.type .chat .send { background: #157a3e; } .type .game .send { background: #5865f2; border-radius: 6px; }
-.type :is(.chat, .game) .messages { justify-content: flex-end; overflow: hidden; }
-.type .scene { overflow: hidden; }
-#hook .demo { position: absolute; left: 170px; top: 310px; font-size: 196px; white-space: pre; transform-origin: 0 50%; }
-#end { place-content: center; justify-items: center; }
-#end .name { font-size: 190px; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
-#end .what { font-size: 58px; font-weight: 600; letter-spacing: -.01em; margin-top: 8px; }
-#end .try { margin-top: 72px; position: relative; background: #fff; color: #000; border-radius: 9999px; padding: 40px 84px; font: 800 108px/1.2 Childsafe; letter-spacing: -.02em; white-space: pre; }
-/* The full line, unseen, sizes the box so it fits the text and stays still while typing. */
-#end .try b { font-weight: inherit; visibility: hidden; }
-#end .try div { position: absolute; left: 84px; top: 40px; }
-</style>
+<link rel="stylesheet" href="video.css">
 <section class="sc" id="hook"><div class="demo">Kids can't read
 <span id="h1"></span><span id="h2"></span><i class="caret"></i></div></section>
 <section class="sc" id="end"><div class="name">Childsafe</div><div class="what">The free font that hides swear words.</div><div class="try"><b></b><div><span></span><i class="caret"></i></div></div></section>
 <script src="../iphone.js"></script>
+<script src="helpers.js"></script>
 <script src="beat.js"></script>
+<script src="stage.js"></script>
 </html>

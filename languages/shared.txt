@@ -1,0 +1,20 @@
+# English swear words that every other language's font hides too. Same format as words.txt.
+# Only words that mean nothing innocent in Spanish, Portuguese, French or German.
++*asshole*
++*bitch*
++*blowjob*
++bullshit
++cunt=
++cunts=
++*dildo*
++faggot
++*fuck*
++*motherf*
++nigga
++nigger
++pussy=
++shit=
++shits=
++shitty
+porn=
+wtf=
