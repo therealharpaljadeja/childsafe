@@ -1,8 +1,10 @@
 // Draws the scenes listed in the page's own script. Every frame is drawn by render(t).
+// A video can start with an INTRO, which pushes everything else back by its length.
+const LEAD = typeof INTRO === "undefined" ? 0 : INTRO.length;
 const CUES = [
   ...SCENES.flatMap(s => [["cut", s.start], ...s.typed.flatMap(a => [...typing(a), ["bleep", a.hit], ["send", a.send]]), ...s.messages.filter(m => m[0]).map(m => ["pop", m[0]])]),
   ...MORE_CUES, ["cut", END], ...typing(LINK),
-].sort((a, b) => a[1] - b[1]);
+].map(([kind, at, ...note]) => [kind, at + LEAD, ...note]).concat(LEAD ? INTRO.cues : []).sort((a, b) => a[1] - b[1]);
 
 for (const s of SCENES) {
   const sec = s.sec = document.createElement("section");
@@ -55,7 +57,10 @@ const draw = {
 };
 $("#end .try b").textContent = LINK.text;
 const STARTS = [...SCENES.map(s => [s.id, s.start]), ...Object.entries(MORE_SECTIONS).map(([id, s]) => [id, s.start]), ["end", END]].sort((a, b) => a[1] - b[1]);
-function render(t) {
+function render(time) {
+  const t = time - LEAD, intro = t + 1e-6 < 0;
+  if (LEAD) $("#" + INTRO.id).style.display = intro ? "block" : "none";
+  if (intro) { for (const [id] of STARTS) $("#" + id).style.display = "none"; return INTRO.draw(time); }
   const now = STARTS.filter(([, at]) => t + 1e-6 >= at).length - 1;
   // Keep the previous scene underneath while the new one slides over it.
   STARTS.forEach(([id], i) => {

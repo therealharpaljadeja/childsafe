@@ -1,7 +1,15 @@
-// The languages video: typing that jumps between languages, two family chats, then
+// The languages video: a dare, typing that jumps between languages, two family chats, then
 // the same word in all five.
 // The music runs at 0.4s per beat; cuts and bars land on beats.
-const DURATION = 28;
+const DURATION = 30.4;
+// The dare. It is complete on the very first frame, because that is what people see in a feed.
+// The 20: one here, ten in the opening, two in each family chat and five in the finale.
+// All other times in this file count from the end of the dare.
+const INTRO = { id: "dare", length: 2.4, cues: [["bleep", .4]], draw(t) {
+  $("#dare .demo").style.transform = `scale(${1 + .03 * t / 2.4})`;
+  $("#dare .bar").style.transform = `scale(${1 + bump(t, .4, .3) * .06})`;
+  caret($("#dare .caret"), t % .8 < .4);
+} };
 
 // "salope" is a swear word, but "salopette" is a pair of dungarees, so the bar lifts again.
 const DUNGAREES = { text: "une salopette", sub: "(just dungarees)", hit: 16.8, reveal: 17.6, size: 150, send: 18.4,
