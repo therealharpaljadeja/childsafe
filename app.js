@@ -6,9 +6,9 @@ const tester = $("#tester"), panes = $(".panes");
 
 const TEXT_SAMPLES = [
   ["Curse words", "What the fuck, who ate my damn sandwich?\nThis is bullshit. Hands off, asshole!"],
-  ["Disguised", "sh!t, f*ck, b1tch, p0rn\nfuuuuck, shiiit, fuckyouuuu\ns.h.i.t and f u c k"],
+  ["Disguised", "sh!t, f*ck, b1tch, p0rn\nfuuuuck, shiiit, fuckyouuuu\ns.h.i.t, f u c k and fuc _k\nshjt, f<ck, \u{1D41F}\u{1D42E}\u{1D41C}\u{1D424}"],
   ["Innocent lookalikes", "Hello! The class assumed Scunthorpe was near Essex.\nPass the shiitake, a cocktail and some butter."],
-  ["What gets past it", "xshit\n\u{1D41F}\u{1D42E}\u{1D41C}\u{1D424} (fancy Unicode letters)\nfu\u0441k (one Cyrillic letter)"],
+  ["What gets past it", "xshit\n\uFF46\uFF55\uFF43\uFF4B (full-width letters)\nfu\u0441k (one Cyrillic letter)"],
   ["Clear", ""],
 ];
 
@@ -252,6 +252,22 @@ panes.addEventListener("submit", e => {
   post(sceneName(), text);
   pane.querySelector(".composer input").focus({ preventScroll: true });
 });
+// If the font is blocked or never arrives, the browser quietly shows a normal font and nothing is
+// hidden. So check that Childsafe really hides a word: in vanish mode a swear word has no width.
+async function checkFont() {
+  try { await document.fonts.load("28px Childsafe", "shit"); } catch {} // the width below decides
+  const probe = el("span", "", "shit");
+  probe.setAttribute("aria-hidden", "true");
+  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:28px Childsafe,sans-serif;font-feature-settings:"ss01"';
+  document.body.append(probe);
+  const works = probe.getBoundingClientRect().width < 1;
+  probe.remove();
+  tester.dataset.works = works ? "yes" : "no";
+  $(".notice").textContent = works ? "" : "The Childsafe font didn't load, so the text is kept blank instead of showing uncensored. Check your connection, turn off any data saver or font blocker, then reload.";
+}
+document.fonts.addEventListener("loadingdone", checkFont);
+checkFont();
+
 // On phones the settings sit below the preview, so bring it back into view when one changes it.
 const phone = matchMedia("(max-width: 860px)"), calm = matchMedia("(prefers-reduced-motion: reduce)");
 function showPreview() {
