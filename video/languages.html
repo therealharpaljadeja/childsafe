@@ -4,9 +4,13 @@
 <title>Childsafe video: languages</title>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="video.css">
-<style>#hook .demo { font-size: 176px; }</style>
-<section class="sc" id="hook"><div class="demo">Kids can't read
-<span id="h1"></span><span id="h2"></span><i class="caret"></i></div></section>
+<style>
+#opening .demo { position: absolute; left: 150px; top: 250px; width: 1640px; font-size: 168px; transform-origin: 0 30%; }
+#opening .names { position: absolute; left: 0; right: 0; bottom: 84px; display: flex; justify-content: center; gap: 20px; }
+#opening .names b { font: 700 50px/1.2 Childsafe; padding: 16px 42px; border-radius: 9999px; background: rgb(255 255 255 / .2); }
+#opening .names b.on { background: #fff; color: #000; }
+</style>
+<section class="sc" id="opening"><div class="demo"><span class="big"></span><i class="caret"></i></div><div class="names"></div></section>
 <section class="sc" id="words"><div class="rows"></div></section>
 <section class="sc" id="end"><div class="name">Childsafe</div><div class="what">Now in English, Español, Português, Français and Deutsch.</div><div class="try"><b></b><div><span></span><i class="caret"></i></div></div></section>
 <script src="../iphone.js"></script>

@@ -1,7 +1,5 @@
 // Draws the scenes listed in the page's own script. Every frame is drawn by render(t).
-const typing = a => a.keys.map((k, i) => [a.text[i] === " " ? "space" : "key", k]);
 const CUES = [
-  ...typing(HOOK), ["bleep", HOOK.hit], ...typing(REST),
   ...SCENES.flatMap(s => [["cut", s.start], ...s.typed.flatMap(a => [...typing(a), ["bleep", a.hit], ["send", a.send]]), ...s.messages.filter(m => m[0]).map(m => ["pop", m[0]])]),
   ...MORE_CUES, ["cut", END], ...typing(LINK),
 ].sort((a, b) => a[1] - b[1]);
@@ -43,10 +41,6 @@ function drawScene(s, t) {
   for (const m of on) show(m.el, 1, m.at ? (1 - out(seg(t, m.at, .3))) * 24 : 0);
 }
 const draw = {
-  hook(t) {
-    $("#h1").textContent = typedBy(HOOK, t); $("#h2").textContent = typedBy(REST, t);
-    $("#hook .demo").style.transform = `scale(${1 + bump(t, HOOK.hit) * .03})`;
-  },
   ...Object.fromEntries(SCENES.map(s => [s.id, t => drawScene(s, t)])),
   ...Object.fromEntries(Object.entries(MORE_SECTIONS).map(([id, s]) => [id, s.draw])),
   end(t) {
@@ -60,7 +54,7 @@ const draw = {
   },
 };
 $("#end .try b").textContent = LINK.text;
-const STARTS = [["hook", 0], ...SCENES.map(s => [s.id, s.start]), ...Object.entries(MORE_SECTIONS).map(([id, s]) => [id, s.start]), ["end", END]];
+const STARTS = [...SCENES.map(s => [s.id, s.start]), ...Object.entries(MORE_SECTIONS).map(([id, s]) => [id, s.start]), ["end", END]].sort((a, b) => a[1] - b[1]);
 function render(t) {
   const now = STARTS.filter(([, at]) => t + 1e-6 >= at).length - 1;
   // Keep the previous scene underneath while the new one slides over it.

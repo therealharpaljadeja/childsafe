@@ -23,5 +23,8 @@ const SCENES = [
 const END = 20.8;
 const HOOK = { text: "shit", keys: spread("shit", .4, .8), hit: .8 }, REST = { text: " in this font.", keys: spread(" in this font.", 1, 1.5) };
 const LINK = { text: "childsafe.harpaljadeja.com", keys: spread("childsafe.harpaljadeja.com", 21.2, 22.1) };
-const MORE_CUES = [["bleep", 5.2, 3], ["bleep", 19.6, 3], ["stop", 15.6], ["ding", MUSHROOM.reveal]];
-const MORE_SECTIONS = {}; // id: { start, draw }
+const MORE_CUES = [...typing(HOOK), ["bleep", HOOK.hit], ...typing(REST), ["bleep", 5.2, 3], ["bleep", 19.6, 3], ["stop", 15.6], ["ding", MUSHROOM.reveal]];
+const MORE_SECTIONS = { hook: { start: 0, draw(t) {
+    $("#h1").textContent = typedBy(HOOK, t); $("#h2").textContent = typedBy(REST, t);
+    $("#hook .demo").style.transform = `scale(${1 + bump(t, HOOK.hit) * .03})`;
+  } } }; // id: { start, draw }
